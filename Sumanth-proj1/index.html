@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ApexPlanet Fitness & Healthcare Tracker - Your ultimate companion for fitness routines, BMI calculation, and daily health tracking.">
+    <meta name="keywords" content="Fitness, Healthcare, Tracker, BMI Calculator, Workouts, Health">
+    <meta name="author" content="ApexPlanet">
+    <title>Fitness & Healthcare Tracker | Home</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- Inline Styles for specific index layout if needed -->
+    <style>
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: var(--spacing-xl) 0;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at top right, var(--accent-glow), transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-title span {
+            color: var(--accent-primary);
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="fitness-plans.html" class="nav-link">Plans</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu"><i class="fa-solid fa-times"></i></button>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span>
+        </a>
+        <div style="margin-top: 2rem;">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="fitness-plans.html" class="nav-link">Fitness Plans</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero-content">
+                <span class="badge">Elevate Your Lifestyle</span>
+                <h1 class="hero-title">Transform Your Body, <span>Transform Your Life</span></h1>
+                <p class="hero-text">Join the ultimate fitness tracking platform. Monitor your workouts, track your calories, and achieve your health goals with ApexFit.</p>
+                <div class="hero-buttons">
+                    <a href="fitness-plans.html" class="btn btn-primary">Start Training <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#calculators" class="btn btn-outline">Calculate BMI</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="section bg-alt" id="stats">
+            <div class="container grid-4">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="120">0</div>
+                    <div class="stat-label">Workout Plans</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="850">0</div>
+                    <div class="stat-label">Success Stories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Expert Trainers</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Categories -->
+        <section class="section container" id="categories">
+            <h2 class="section-title">Workout Categories</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h3 class="card-title">Strength Training</h3>
+                    <p class="card-body">Build muscle and increase your metabolism with our targeted strength programs.</p>
+                    <a href="fitness-plans.html" class="btn btn-outline btn-block">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-person-running"></i></div>
+                    <h3 class="card-title">Cardio Fitness</h3>
+                    <p class="card-body">Improve cardiovascular health and burn calories with high-intensity cardio.</p>
+                    <a href="fitness-plans.html" class="btn btn-outline btn-block">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-om"></i></div>
+                    <h3 class="card-title">Yoga & Flexibility</h3>
+                    <p class="card-body">Enhance your flexibility, reduce stress, and improve mental clarity through Yoga.</p>
+                    <a href="fitness-plans.html" class="btn btn-outline btn-block">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini Apps & Calculators -->
+        <section class="section bg-alt" id="calculators">
+            <div class="container">
+                <h2 class="section-title">Health Calculators & Tools</h2>
+                <div class="grid-2">
+                    
+                    <!-- BMI Calculator -->
+                    <div class="card">
+                        <h3 class="card-title">BMI Calculator</h3>
+                        <p class="card-body">Find out your Body Mass Index to see if you're in a healthy weight range.</p>
+                        <form id="bmi-form">
+                            <div class="form-group">
+                                <label class="form-label" for="bmi-weight">Weight (kg)</label>
+                                <input type="number" id="bmi-weight" class="form-control" placeholder="e.g., 70" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bmi-height">Height (cm)</label>
+                                <input type="number" id="bmi-height" class="form-control" placeholder="e.g., 175" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Calculate BMI</button>
+                        </form>
+                        <div id="bmi-result" style="margin-top: 1rem; font-weight: bold; display: none;"></div>
+                    </div>
+
+                    <!-- Weather App Widget -->
+                    <div class="card" id="weather-widget">
+                        <h3 class="card-title">Workout Weather</h3>
+                        <p class="card-body">Check local weather conditions to plan indoor/outdoor activities.</p>
+                        <form id="weather-form">
+                            <div class="form-group">
+                                <label class="form-label" for="city-input">City</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" id="city-input" class="form-control" placeholder="e.g., London" required>
+                                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-search"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="weather-result" style="margin-top: 1rem; display: none;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i id="weather-icon" class="fa-solid fa-cloud" style="font-size: 2rem; color: var(--accent-primary);"></i>
+                                <div>
+                                    <div id="weather-temp" style="font-size: 1.5rem; font-weight: bold;">--°C</div>
+                                    <div id="weather-desc">Loading...</div>
+                                </div>
+                            </div>
+                            <p id="weather-suggestion" style="margin-top: 1rem; color: var(--text-secondary);"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo">
+                        <i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span>
+                    </a>
+                    <p style="margin-top: 1rem;">Empowering your fitness journey through technology, proper planning, and an engaging community. Start your transformation today.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fitness-plans.html">Fitness Plans</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#calculators">BMI Calculator</a></li>
+                        <li><a href="#calculators">Weather App</a></li>
+                        <li><a href="fitness-plans.html">Workout Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-envelope"></i> ssumanthkumarreddy@gmail.com</li>
+                        <li><i class="fa-solid fa-phone"></i> 6309590733</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexPlanet Software Pvt. Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/calculators.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+</body>
+</html>

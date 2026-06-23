@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact ApexPlanet for your fitness tracking needs.">
+    <title>Contact Us | Fitness Tracker</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .info-card i {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            margin-top: 5px;
+        }
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+            height: 400px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="fitness-plans.html" class="nav-link">Plans</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu"><i class="fa-solid fa-times"></i></button>
+        <a href="index.html" class="logo"><i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span></a>
+        <div style="margin-top: 2rem;">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="fitness-plans.html" class="nav-link">Fitness Plans</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <section class="section container" style="padding-top: calc(var(--spacing-xl) + 80px);">
+            <h1 class="section-title">Get In Touch</h1>
+            <div class="grid-2">
+                <div>
+                    <h2>Send us a Message</h2>
+                    <p>Have questions about our fitness plans or the app? Let us know.</p>
+                    
+                    <form id="contact-form" class="card" style="margin-top: var(--spacing-lg);">
+                        <div class="form-group" id="fg-name">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Doe">
+                            <div class="form-error">Please enter your name.</div>
+                        </div>
+                        <div class="form-group" id="fg-email">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                            <div class="form-error">Please enter a valid email address.</div>
+                        </div>
+                        <div class="form-group" id="fg-phone">
+                            <label for="phone" class="form-label">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+1 234 567 8900">
+                            <div class="form-error">Please enter a valid phone number.</div>
+                        </div>
+                        <div class="form-group" id="fg-message">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help you?"></textarea>
+                            <div class="form-error">Please enter a message.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <div id="form-success" style="color: var(--accent-primary); margin-top: 1rem; display: none; font-weight: bold;">Message sent successfully!</div>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-card card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>Coimbatore</p>
+                        </div>
+                    </div>
+                    <div class="info-card card">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h3>Email Us</h3>
+                            <p>ssumanthkumarreddy@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-card card">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h3>Call Us</h3>
+                            <p>6309590733</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <!-- Embed Google Maps -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.2612787834524!2d77.36986257549887!3d28.621931580879018!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5662bb1476b%3A0xc06883ab84e52ddf!2sApex%20Planet%20Software%20Pvt.%20Ltd.!5e0!3m2!1sen!2sus!4v1717436034151!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 ApexPlanet Software Pvt. Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

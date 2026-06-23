@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fitness plans and daily tracker.">
+    <title>Fitness Plans | ApexFit</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .tracker-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+        }
+        .todo-list {
+            margin-top: var(--spacing-md);
+        }
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        .todo-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            margin-left: 10px;
+            transition: color var(--transition);
+        }
+        .todo-actions button:hover {
+            color: var(--accent-primary);
+        }
+        .todo-actions .delete-btn:hover {
+            color: var(--error-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="fitness-plans.html" class="nav-link active">Plans</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu"><i class="fa-solid fa-times"></i></button>
+        <a href="index.html" class="logo"><i class="fa-solid fa-heart-pulse"></i> Apex<span>Fit</span></a>
+        <div style="margin-top: 2rem;">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="fitness-plans.html" class="nav-link active">Fitness Plans</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <header class="section" style="text-align: center; padding-top: calc(var(--spacing-xl) + 80px); background: var(--bg-secondary);">
+            <div class="container">
+                <h1>Fitness Plans & Daily Tracker</h1>
+                <p>Explore routines and track your daily exercises.</p>
+            </div>
+        </header>
+
+        <!-- Image Gallery / Slider -->
+        <section class="section container">
+            <h2 class="section-title">Workout Gallery</h2>
+            <div class="slider-container" id="workout-slider">
+                <div class="slider-wrapper" id="slider-wrapper">
+                    <!-- Slides will be injected by JS or hardcoded -->
+                    <div class="slide" style="background: #2a2a2a; display:flex; align-items:center; justify-content:center;">
+                        <h2 style="color:#fff;">Strength Training</h2>
+                    </div>
+                    <div class="slide" style="background: #1a1a1a; display:flex; align-items:center; justify-content:center;">
+                        <h2 style="color:#fff;">Cardio Blast</h2>
+                    </div>
+                    <div class="slide" style="background: #333; display:flex; align-items:center; justify-content:center;">
+                        <h2 style="color:#fff;">Yoga Core</h2>
+                    </div>
+                </div>
+                <button class="slider-btn prev" id="slider-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="slider-btn next" id="slider-next"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="slider-dots" id="slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- Daily Fitness Tracker -->
+        <section class="section container bg-alt" style="border-radius: var(--border-radius); margin-bottom: var(--spacing-xl);">
+            <div class="grid-2">
+                <div>
+                    <h2>Daily Fitness Tracker</h2>
+                    <p>Log your daily workouts, check them off as completed, and track your consistency.</p>
+                    <p style="color: var(--accent-primary); font-weight: 600;"><i class="fa-solid fa-save"></i> Data saves locally to your browser.</p>
+                </div>
+                <div class="tracker-container">
+                    <form id="todo-form" style="display: flex; gap: 10px;">
+                        <input type="text" id="todo-input" class="form-control" placeholder="Add a new workout task..." required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </form>
+                    
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;" id="filter-all">All</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; border-color: var(--border-color); color: var(--text-secondary);" id="filter-active">Active</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; border-color: var(--border-color); color: var(--text-secondary);" id="filter-completed">Completed</button>
+                    </div>
+
+                    <div class="todo-list" id="todo-list">
+                        <!-- Tasks go here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 ApexPlanet Software Pvt. Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>
